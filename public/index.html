@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dev-proto – Browser Pose + Body Estimates</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>dev-proto</h1>
+      <p>Pose estimation runs entirely in your browser (MediaPipe). Rough body measurements from landmarks + height.</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label>
+          Height (cm)
+          <input type="number" id="heightInput" value="175" min="100" max="250" step="0.1" />
+        </label>
+        <label>
+          Sex (for ratios)
+          <select id="sexSelect">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row buttons">
+        <button id="cameraBtn">Use Camera</button>
+        <label class="file-btn">
+          Upload Photo
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </label>
+        <button id="stopBtn" disabled>Stop Camera</button>
+      </div>
+    </section>
+
+    <section class="main">
+      <div class="video-wrap">
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="canvas"></canvas>
+        <img id="preview" alt="Uploaded photo" hidden />
+      </div>
+
+      <div class="results" id="results">
+        <h2>Estimates</h2>
+        <p class="note">These are rough geometric estimates only. Not for medical or precise clothing use.</p>
+        <ul id="measurements">
+          <li>Waiting for pose…</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>MediaPipe Pose Landmarker · Client-side only · Deployable as Cloudflare Worker</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
